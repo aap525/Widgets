@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Package visibility: without this, Android 11+ hides almost all installed apps
+         from queryIntentActivities(), so the app picker would only ever show a handful
+         of apps. This declares that we need to see every app with a launcher activity. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Needed to see other apps' widget providers via AppWidgetManager.getInstalledProviders() -->
+        <intent>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent>
+    </queries>
+
+    <!-- Core -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Location (needed for geofence-based group switching) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AppGroupWidget"
+        android:supportsRtl="true">
+
+        <!-- App launcher entry point: browse/manage profiles -->
+        <activity
+            android:name=".ui.ProfileListActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Edit one profile's groups, rules, widget settings, appearance -->
+        <activity
+            android:name=".ui.ProfileEditActivity"
+            android:exported="false"
+            android:label="@string/edit_profile" />
+
+        <!-- Group editor: pick apps for a group -->
+        <activity
+            android:name=".ui.GroupEditActivity"
+            android:exported="false"
+            android:label="@string/edit_group" />
+
+        <!-- Rule editor: set time/location rules for a group -->
+        <activity
+            android:name=".ui.RuleEditActivity"
+            android:exported="false"
+            android:label="@string/edit_rules" />
+
+        <!-- Appearance editor: colors, gradients, patterns, transparency, corner radius -->
+        <activity
+            android:name=".ui.AppearanceEditActivity"
+            android:exported="false"
+            android:label="@string/customize_appearance" />
+
+        <!-- Live widget dashboard feature: in-app screen hosting real widgets that switch
+             by time/location/manual button, since real widgets can't be embedded inside
+             our home-screen widget (an OS-level restriction, not something we can work around). -->
+        <activity
+            android:name=".ui.LiveWidgetProfileListActivity"
+            android:exported="false"
+            android:label="@string/live_widget_dashboards" />
+
+        <activity
+            android:name=".ui.LiveWidgetProfileEditActivity"
+            android:exported="false"
+            android:label="@string/edit_profile" />
+
+        <activity
+            android:name=".ui.LiveWidgetGroupEditActivity"
+            android:exported="false"
+            android:label="@string/edit_group" />
+
+        <activity
+            android:name=".ui.LiveWidgetRuleEditActivity"
+            android:exported="false"
+            android:label="@string/edit_rules" />
+
+        <activity
+            android:name=".ui.WidgetPickerActivity"
+            android:exported="false"
+            android:label="@string/pick_a_widget" />
+
+        <activity
+            android:name=".ui.LiveWidgetDashboardActivity"
+            android:exported="false"
+            android:label="@string/live_widget_dashboards" />
+
+        <!-- Widget configuration activity, launched when widget is placed -->
+        <activity
+            android:name=".widget.WidgetConfigActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- The widget itself -->
+        <receiver
+            android:name=".widget.AppGroupWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.example.appgroupwidget.ACTION_CYCLE_GROUP" />
+                <action android:name="com.example.appgroupwidget.ACTION_LAUNCH_APP" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/app_group_widget_info" />
+        </receiver>
+
+        <!-- Supplies app icon grid items to the widget -->
+        <service
+            android:name=".widget.WidgetAppGridService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <!-- Boot receiver: re-arm alarms + geofences after reboot -->
+        <receiver
+            android:name=".schedule.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Time-based alarm receiver -->
+        <receiver
+            android:name=".schedule.TimeRuleReceiver"
+            android:exported="false" />
+
+        <!-- Geofence transition receiver -->
+        <receiver
+            android:name=".location.GeofenceBroadcastReceiver"
+            android:exported="false" />
+
+    </application>
+</manifest>

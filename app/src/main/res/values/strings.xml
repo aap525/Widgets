@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">App Group Widget</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="edit_group">Edit Group</string>
+    <string name="edit_rules">Switch Rules</string>
+    <string name="no_group_configured">No group set up</string>
+    <string name="add_group">Add Group</string>
+    <string name="add_rule">Add Rule</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="select">Select</string>
+    <string name="edit">Edit</string>
+    <string name="group_name_hint">Group name (e.g. Work, Home, Gym)</string>
+    <string name="profile_name_hint">Profile name (e.g. Work Setup, Home Setup)</string>
+    <string name="default_profile_name">New Profile</string>
+    <string name="done">Done</string>
+    <string name="select_apps">Select apps for this group</string>
+    <string name="time_rule">Time-based</string>
+    <string name="location_rule">Location-based</string>
+    <string name="grant_location_permission">Grant location permission</string>
+    <string name="background_location_notice">To switch groups by location even when the app is closed, please allow location access "All the time" in the next screen.</string>
+
+    <string name="choose_or_create_profile">Choose or create a profile</string>
+    <string name="profile_picker_subtitle">Pick the same profile for multiple widgets to keep them synced together, switching as one.</string>
+    <string name="your_profiles">Your Profiles</string>
+    <string name="manage_profiles_subtitle">Edit groups, rules and appearance. Changes apply to every widget linked to a profile.</string>
+    <string name="create_new_profile">+ Create New Profile</string>
+    <string name="profile_deleted">Profile deleted</string>
+    <string name="delete_profile_title">Delete \"%1$s\"?</string>
+    <string name="delete_profile_warning">This profile isn\'t linked to any widget on your home screen. It will be permanently removed.</string>
+    <string name="delete_profile_warning_linked">This profile is currently linked to %1$d widget(s) on your home screen. Deleting it will reset those widgets to an empty state.</string>
+
+    <string name="show_manual_switch_button">Show manual switch button on widget</string>
+    <string name="customize_appearance">Customize Appearance</string>
+    <string name="custom_color">Custom…</string>
+    <string name="use_this_color">Use this color</string>
+
+    <string name="live_widget_dashboards">Live Widget Dashboards</string>
+    <string name="live_widget_dashboards_subtitle">A screen (not a home-screen widget) that hosts real widgets and switches which ones show by time, location, or a button — since Android doesn\'t allow embedding live widgets inside another widget.</string>
+    <string name="create_new_dashboard">+ Create New Dashboard</string>
+    <string name="delete_dashboard_warning">This will permanently delete this dashboard and release all of its hosted widgets.</string>
+    <string name="add_widget_group">Add Widget Group</string>
+    <string name="add_widget">+ Add Widget</string>
+    <string name="widgets_in_this_group">Widgets in this group</string>
+    <string name="pick_a_widget">Pick a Widget</string>
+    <string name="pick_a_widget_subtitle">Choose any widget installed on your device. You may be asked to confirm and configure it.</string>
+    <string name="open_dashboard">Open Dashboard</string>
+    <string name="switch_group">Switch</string>
+    <string name="widget_unavailable">%1$s is unavailable (its app may have been uninstalled)</string>
+</resources>
